@@ -25,6 +25,26 @@ import { RetrievalSection } from "./sections/RetrievalSection";
 import { PromptConstructionSection } from "./sections/PromptConstructionSection";
 import { LlmResponseSection } from "./sections/LlmResponseSection";
 import { GroundingSection } from "./sections/GroundingSection";
+import { FlatSearchSection } from "./sections/FlatSearchSection";
+import { FaissSection } from "./sections/FaissSection";
+import { IvfSection } from "./sections/IvfSection";
+import { PqSection } from "./sections/PqSection";
+import { OpqSection } from "./sections/OpqSection";
+import { HnswSection } from "./sections/HnswSection";
+import { AnnoySection } from "./sections/AnnoySection";
+import { ScannSection } from "./sections/ScannSection";
+import { ChromaSection } from "./sections/ChromaSection";
+import { PineconeSection } from "./sections/PineconeSection";
+import { MilvusSection } from "./sections/MilvusSection";
+import { WeaviateSection } from "./sections/WeaviateSection";
+import { QdrantSection } from "./sections/QdrantSection";
+import { PgvectorSection } from "./sections/PgvectorSection";
+import { LanceDbSection } from "./sections/LanceDbSection";
+import { ElasticsearchSection } from "./sections/ElasticsearchSection";
+import { HybridSearchSection } from "./sections/HybridSearchSection";
+import { MetadataFilteringSection } from "./sections/MetadataFilteringSection";
+import { QueryExpansionSection } from "./sections/QueryExpansionSection";
+import { HydeSection } from "./sections/HydeSection";
 
 /* ─────────────────────────────────────────────────────────
    RAG MASTER GUIDE — same composition pattern as
@@ -94,6 +114,26 @@ export default function RagProductionGuidePost({ back }) {
             <PromptConstructionSection go={go} />
             <LlmResponseSection go={go} />
             <GroundingSection go={go} />
+            <FlatSearchSection go={go} />
+            <FaissSection go={go} />
+            <IvfSection go={go} />
+            <PqSection go={go} />
+            <OpqSection go={go} />
+            <HnswSection go={go} />
+            <AnnoySection go={go} />
+            <ScannSection go={go} />
+            <ChromaSection go={go} />
+            <PineconeSection go={go} />
+            <MilvusSection go={go} />
+            <WeaviateSection go={go} />
+            <QdrantSection go={go} />
+            <PgvectorSection go={go} />
+            <LanceDbSection go={go} />
+            <ElasticsearchSection go={go} />
+            <HybridSearchSection go={go} />
+            <MetadataFilteringSection go={go} />
+            <QueryExpansionSection go={go} />
+            <HydeSection go={go} />
           </div>
         </div>
       </div>

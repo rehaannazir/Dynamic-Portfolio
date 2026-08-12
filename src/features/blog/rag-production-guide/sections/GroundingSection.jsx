@@ -113,7 +113,7 @@ export function GroundingSection({ go }) {
 
       <ChapterPrevNext
         prev={{ id: "llm-response-generation", title: "LLM Response Generation" }}
-        next={{ title: "Flat Search", comingSoon: true }}
+        next={{ id: "flat-search", title: "Flat Search" }}
         go={go}
       />
     </>
