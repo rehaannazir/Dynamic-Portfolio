@@ -75,7 +75,7 @@ export function HighDimensionalSpaceSection({ go }) {
 
       <ChapterPrevNext
         prev={{ id: "euclidean-distance", title: "Euclidean Distance" }}
-        next={{ title: "ANN Intuition", comingSoon: true }}
+        next={{ id: "ann-intuition", title: "ANN Intuition" }}
         go={go}
       />
     </>

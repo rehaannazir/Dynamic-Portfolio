@@ -45,6 +45,26 @@ import { HybridSearchSection } from "./sections/HybridSearchSection";
 import { MetadataFilteringSection } from "./sections/MetadataFilteringSection";
 import { QueryExpansionSection } from "./sections/QueryExpansionSection";
 import { HydeSection } from "./sections/HydeSection";
+import { ParentDocumentRetrievalSection } from "./sections/ParentDocumentRetrievalSection";
+import { MultiVectorRetrievalSection } from "./sections/MultiVectorRetrievalSection";
+import { ContextCompressionSection } from "./sections/ContextCompressionSection";
+import { RerankingSection } from "./sections/RerankingSection";
+import { CrossEncodersSection } from "./sections/CrossEncodersSection";
+import { GraphRagSection } from "./sections/GraphRagSection";
+import { AgenticRagSection } from "./sections/AgenticRagSection";
+import { CorrectiveRagSection } from "./sections/CorrectiveRagSection";
+import { SelfRagSection } from "./sections/SelfRagSection";
+import { AdaptiveRagSection } from "./sections/AdaptiveRagSection";
+import { MultiHopRetrievalSection } from "./sections/MultiHopRetrievalSection";
+import { LongContextRagSection } from "./sections/LongContextRagSection";
+import { ContextEngineeringSection } from "./sections/ContextEngineeringSection";
+import { FastApiForRagSection } from "./sections/FastApiForRagSection";
+import { LangChainProductionSection } from "./sections/LangChainProductionSection";
+import { LlamaIndexProductionSection } from "./sections/LlamaIndexProductionSection";
+import { AsyncPipelinesSection } from "./sections/AsyncPipelinesSection";
+import { DockerForRagSection } from "./sections/DockerForRagSection";
+import { KubernetesForRagSection } from "./sections/KubernetesForRagSection";
+import { MonitoringSection } from "./sections/MonitoringSection";
 
 /* ─────────────────────────────────────────────────────────
    RAG MASTER GUIDE — same composition pattern as
@@ -134,6 +154,26 @@ export default function RagProductionGuidePost({ back }) {
             <MetadataFilteringSection go={go} />
             <QueryExpansionSection go={go} />
             <HydeSection go={go} />
+            <ParentDocumentRetrievalSection go={go} />
+            <MultiVectorRetrievalSection go={go} />
+            <ContextCompressionSection go={go} />
+            <RerankingSection go={go} />
+            <CrossEncodersSection go={go} />
+            <GraphRagSection go={go} />
+            <AgenticRagSection go={go} />
+            <CorrectiveRagSection go={go} />
+            <SelfRagSection go={go} />
+            <AdaptiveRagSection go={go} />
+            <MultiHopRetrievalSection go={go} />
+            <LongContextRagSection go={go} />
+            <ContextEngineeringSection go={go} />
+            <FastApiForRagSection go={go} />
+            <LangChainProductionSection go={go} />
+            <LlamaIndexProductionSection go={go} />
+            <AsyncPipelinesSection go={go} />
+            <DockerForRagSection go={go} />
+            <KubernetesForRagSection go={go} />
+            <MonitoringSection go={go} />
           </div>
         </div>
       </div>

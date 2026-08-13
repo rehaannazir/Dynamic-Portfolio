@@ -90,7 +90,7 @@ export function HydeSection({ go }) {
 
       <ChapterPrevNext
         prev={{ id: "query-expansion", title: "Query Expansion" }}
-        next={{ title: "Parent Document Retrieval", comingSoon: true }}
+        next={{ id: "parent-document-retrieval", title: "Parent Document Retrieval" }}
         go={go}
       />
     </>

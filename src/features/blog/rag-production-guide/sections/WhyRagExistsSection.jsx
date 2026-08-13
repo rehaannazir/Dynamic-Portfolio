@@ -92,7 +92,7 @@ export function WhyRagExistsSection({ go }) {
 
       <ChapterPrevNext
         prev={{ id: "why-llms-hallucinate", title: "Why LLMs Hallucinate" }}
-        next={{ title: "Evolution from Search Engines to RAG", comingSoon: true }}
+        next={{ id: "evolution-search-to-rag", title: "Evolution from Search Engines to RAG" }}
         go={go}
       />
     </>

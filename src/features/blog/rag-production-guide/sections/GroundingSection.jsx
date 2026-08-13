@@ -91,7 +91,7 @@ export function GroundingSection({ go }) {
         explain={`Citation (pointing back to a source), faithfulness (the answer actually reflects that source), and verifiability (a human or evaluator can check it) are what "grounded" means precisely — retrieving context alone only guarantees the raw material for grounding exists, not that the final answer used it faithfully.`}
       />
 
-      <KeyTakeaways go={go} items={[
+      <KeyTakeaways go={go} part="Part III" items={[
         { id: "documents", text: "Documents (Ch.13): clean, structure-aware text is the foundation everything downstream assumes." },
         { id: "chunking", text: "Chunking (Ch.14): the size/overlap trade-off is the single most-tuned parameter in the whole pipeline." },
         { id: "generating-embeddings", text: "Generating Embeddings (Ch.15): model choice is a real trade-off between dimensionality, cost, and domain fit." },
