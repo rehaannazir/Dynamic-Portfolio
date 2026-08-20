@@ -68,7 +68,7 @@ export function MonitoringSection({ go }) {
       ]}
       transition="Monitoring tells you something is wrong. Logging is what lets you find out why, once it has."
       prev={{ id: "kubernetes-for-rag", title: "Kubernetes for RAG Systems" }}
-      next={{ title: "Logging", comingSoon: true }}
+      next={{ id: "logging", title: "Logging" }}
     />
   );
 }

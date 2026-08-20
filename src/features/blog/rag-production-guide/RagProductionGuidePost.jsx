@@ -65,6 +65,16 @@ import { AsyncPipelinesSection } from "./sections/AsyncPipelinesSection";
 import { DockerForRagSection } from "./sections/DockerForRagSection";
 import { KubernetesForRagSection } from "./sections/KubernetesForRagSection";
 import { MonitoringSection } from "./sections/MonitoringSection";
+import { LoggingSection } from "./sections/LoggingSection";
+import { TracingSection } from "./sections/TracingSection";
+import { CicdForRagSection } from "./sections/CicdForRagSection";
+import { CachingSection } from "./sections/CachingSection";
+import { ScalingSection } from "./sections/ScalingSection";
+import { SecuritySection } from "./sections/SecuritySection";
+import { MultiTenantSystemsSection } from "./sections/MultiTenantSystemsSection";
+import { PrecisionSection } from "./sections/PrecisionSection";
+import { RecallSection } from "./sections/RecallSection";
+import { MrrSection } from "./sections/MrrSection";
 
 /* ─────────────────────────────────────────────────────────
    RAG MASTER GUIDE — same composition pattern as
@@ -174,6 +184,16 @@ export default function RagProductionGuidePost({ back }) {
             <DockerForRagSection go={go} />
             <KubernetesForRagSection go={go} />
             <MonitoringSection go={go} />
+            <LoggingSection go={go} />
+            <TracingSection go={go} />
+            <CicdForRagSection go={go} />
+            <CachingSection go={go} />
+            <ScalingSection go={go} />
+            <SecuritySection go={go} />
+            <MultiTenantSystemsSection go={go} />
+            <PrecisionSection go={go} />
+            <RecallSection go={go} />
+            <MrrSection go={go} />
           </div>
         </div>
       </div>
