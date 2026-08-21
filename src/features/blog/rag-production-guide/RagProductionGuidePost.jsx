@@ -75,6 +75,23 @@ import { MultiTenantSystemsSection } from "./sections/MultiTenantSystemsSection"
 import { PrecisionSection } from "./sections/PrecisionSection";
 import { RecallSection } from "./sections/RecallSection";
 import { MrrSection } from "./sections/MrrSection";
+import { NdcgSection } from "./sections/NdcgSection";
+import { FaithfulnessSection } from "./sections/FaithfulnessSection";
+import { ContextRecallSection } from "./sections/ContextRecallSection";
+import { HallucinationDetectionSection } from "./sections/HallucinationDetectionSection";
+import { LlmAsJudgeSection } from "./sections/LlmAsJudgeSection";
+import { HumanEvaluationSection } from "./sections/HumanEvaluationSection";
+import { ProjectPdfChatbotSection } from "./sections/ProjectPdfChatbotSection";
+import { ProjectEnterpriseKnowledgeBaseSection } from "./sections/ProjectEnterpriseKnowledgeBaseSection";
+import { ProjectResearchAssistantSection } from "./sections/ProjectResearchAssistantSection";
+import { ProjectMultiDocumentRagSection } from "./sections/ProjectMultiDocumentRagSection";
+import { ProjectAgenticAssistantSection } from "./sections/ProjectAgenticAssistantSection";
+import { ProjectProductionSaasSection } from "./sections/ProjectProductionSaasSection";
+import { RetrievalTrendsSection } from "./sections/RetrievalTrendsSection";
+import { MemorySystemsSection } from "./sections/MemorySystemsSection";
+import { KnowledgeGraphsFutureSection } from "./sections/KnowledgeGraphsFutureSection";
+import { AgenticBoundarySection } from "./sections/AgenticBoundarySection";
+import { EmergingResearchSection } from "./sections/EmergingResearchSection";
 
 /* ─────────────────────────────────────────────────────────
    RAG MASTER GUIDE — same composition pattern as
@@ -194,6 +211,23 @@ export default function RagProductionGuidePost({ back }) {
             <PrecisionSection go={go} />
             <RecallSection go={go} />
             <MrrSection go={go} />
+            <NdcgSection go={go} />
+            <FaithfulnessSection go={go} />
+            <ContextRecallSection go={go} />
+            <HallucinationDetectionSection go={go} />
+            <LlmAsJudgeSection go={go} />
+            <HumanEvaluationSection go={go} />
+            <ProjectPdfChatbotSection go={go} />
+            <ProjectEnterpriseKnowledgeBaseSection go={go} />
+            <ProjectResearchAssistantSection go={go} />
+            <ProjectMultiDocumentRagSection go={go} />
+            <ProjectAgenticAssistantSection go={go} />
+            <ProjectProductionSaasSection go={go} />
+            <RetrievalTrendsSection go={go} />
+            <MemorySystemsSection go={go} />
+            <KnowledgeGraphsFutureSection go={go} />
+            <AgenticBoundarySection go={go} />
+            <EmergingResearchSection go={go} />
           </div>
         </div>
       </div>

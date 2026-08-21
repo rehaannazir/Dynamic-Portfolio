@@ -27,7 +27,7 @@ export function Hero({ back, go }) {
         <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs mono text-indigo-200">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" style={{ animation: "vpulse 2s ease-in-out infinite" }} />
-            AI Engineering · in progress
+            AI Engineering · complete guide
           </div>
           <div className="inline-flex items-center px-3 py-1.5 rounded-full glass">
             <DifficultyBadge level="Beginner" color="#818cf8" />
@@ -41,7 +41,7 @@ export function Hero({ back, go }) {
         <AnimatedTitle words={["RAG", "FROM", "ZERO", "TO", "PRODUCTION"]} />
 
         <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mt-8 leading-relaxed">
-          The complete engineering guide to retrieval-augmented generation — from the first vector to a production-grade, multi-tenant system. Published chapter by chapter.
+          The complete engineering guide to retrieval-augmented generation — from the first vector to a production-grade, multi-tenant system. All 87 chapters, cover to cover.
         </p>
 
         <div className="flex items-center justify-center gap-3 mt-8">

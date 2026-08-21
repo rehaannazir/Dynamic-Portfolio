@@ -87,7 +87,7 @@ def mean_reciprocal_rank(all_retrieved, all_relevant):
 
       <ChapterPrevNext
         prev={{ id: "recall", title: "Recall" }}
-        next={{ title: "NDCG", comingSoon: true }}
+        next={{ id: "ndcg", title: "NDCG" }}
         go={go}
       />
     </>

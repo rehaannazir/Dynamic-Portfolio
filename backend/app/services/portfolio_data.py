@@ -122,8 +122,8 @@ POSTS: list[Post] = [
         title="Retrieval-Augmented Generation: The Complete Engineering Guide",
         cat="Engineering",
         date="24 Jul 2026",
-        read="635 min (70/87 chapters)",
-        excerpt="The complete, chapter-by-chapter guide to RAG — from information retrieval history to production-grade multi-tenant systems. Publishing chapter by chapter.",
+        read="821 min (87/87 chapters)",
+        excerpt="The complete, 87-chapter guide to RAG — from information retrieval history to a production-grade, multi-tenant, agentic system. All 11 Parts, cover to cover.",
     ),
     Post(
         slug="rag-chatbots-that-help",

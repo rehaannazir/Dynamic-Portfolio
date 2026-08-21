@@ -26,6 +26,12 @@ export function MetricCalculator({ metrics = ["precision"] }) {
   const firstRelevantRank = retrieved.findIndex((d) => d.relevant) + 1;
   const rr = firstRelevantRank > 0 ? 1 / firstRelevantRank : 0;
 
+  // DCG@5 with binary relevance; IDCG@5 places the same count of relevant hits at the top —
+  // i.e. graded only against what was actually retrieved, the standard practical simplification.
+  const dcg = retrieved.reduce((sum, d, i) => sum + (d.relevant ? 1 : 0) / Math.log2(i + 2), 0);
+  const idcg = Array.from({ length: relevantRetrieved }).reduce((sum, _, i) => sum + 1 / Math.log2(i + 2), 0);
+  const ndcg = idcg > 0 ? dcg / idcg : 0;
+
   const show = (m) => metrics.includes(m);
 
   return (
@@ -64,7 +70,7 @@ export function MetricCalculator({ metrics = ["precision"] }) {
         </div>
       )}
 
-      <div className="grid sm:grid-cols-3 gap-3">
+      <div className="grid sm:grid-cols-4 gap-3">
         {show("precision") && (
           <div className="rounded-xl p-3" style={{ background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.3)" }}>
             <div className="mono text-[11px] text-blue-300/80">precision@5</div>
@@ -84,6 +90,13 @@ export function MetricCalculator({ metrics = ["precision"] }) {
             <div className="mono text-[11px] text-pink-300/80">reciprocal rank</div>
             <div className="text-xl font-bold text-white mt-0.5">{rr.toFixed(2)}</div>
             <div className="text-[10px] text-slate-500 mt-1">{firstRelevantRank > 0 ? `first relevant at rank ${firstRelevantRank}` : "no relevant doc retrieved"}</div>
+          </div>
+        )}
+        {show("ndcg") && (
+          <div className="rounded-xl p-3" style={{ background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.3)" }}>
+            <div className="mono text-[11px] text-emerald-300/80">ndcg@5</div>
+            <div className="text-xl font-bold text-white mt-0.5">{ndcg.toFixed(2)}</div>
+            <div className="text-[10px] text-slate-500 mt-1">DCG {dcg.toFixed(2)} / IDCG {idcg.toFixed(2)}</div>
           </div>
         )}
       </div>
