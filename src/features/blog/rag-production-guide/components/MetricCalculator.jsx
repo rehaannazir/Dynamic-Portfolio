@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Calculator, RotateCcw } from "lucide-react";
 
 /* Chapters 68-71's shared interactive, unlocking one more metric per chapter via `metrics`.
@@ -13,7 +14,7 @@ const DEFAULT_RETRIEVED = [
   { id: "D1", relevant: false },
 ];
 
-export function MetricCalculator({ metrics = ["precision"] }) {
+function MetricCalculatorInner({ metrics = ["precision"] }) {
   const [retrieved, setRetrieved] = useState(DEFAULT_RETRIEVED);
   const [totalRelevant, setTotalRelevant] = useState(3);
 
@@ -102,5 +103,17 @@ export function MetricCalculator({ metrics = ["precision"] }) {
       </div>
       <p className="text-xs text-slate-500 mt-4">Toggle results or edit the corpus total — every number above recomputes live from your own toy dataset, not a canned example.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function MetricCalculator(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <MetricCalculatorInner {...props} />
+    </LazyMount>
   );
 }

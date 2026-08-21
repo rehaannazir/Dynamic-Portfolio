@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Wand2 } from "lucide-react";
 
 /* Chapter 18's interactive: compose a grounded prompt from labeled, toggleable blocks and see
@@ -17,7 +18,7 @@ const BLOCKS = [
     text: "Question: What's the cancellation policy for the Pro plan?" },
 ];
 
-export function PromptBuilder() {
+function PromptBuilderInner() {
   const [enabled, setEnabled] = useState(() => new Set(BLOCKS.filter((b) => b.required).map((b) => b.key)));
 
   const toggle = (key, required) => {
@@ -61,5 +62,17 @@ export function PromptBuilder() {
       </div>
       <p className="text-xs text-slate-500 mt-3">Toggle the refusal instruction off and re-read the assembled prompt — nothing left tells the model what to do if the context doesn't contain the answer.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function PromptBuilder(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <PromptBuilderInner {...props} />
+    </LazyMount>
   );
 }

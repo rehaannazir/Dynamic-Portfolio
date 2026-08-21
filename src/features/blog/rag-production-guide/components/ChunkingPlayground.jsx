@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Scissors, RotateCcw } from "lucide-react";
 
 /* Chapter 14's interactive (and animation, per the pattern of combining requirements into one
@@ -22,7 +23,7 @@ function chunkText(text, size, overlap) {
 
 const COLORS = ["#3b82f6", "#8b5cf6", "#f472b6", "#10b981", "#f59e0b", "#38bdf8"];
 
-export function ChunkingPlayground() {
+function ChunkingPlaygroundInner() {
   const [size, setSize] = useState(80);
   const [overlap, setOverlap] = useState(15);
   const chunks = useMemo(() => chunkText(SAMPLE, size, overlap), [size, overlap]);
@@ -73,5 +74,17 @@ export function ChunkingPlayground() {
       </div>
       <p className="text-xs text-slate-500 mt-4">{chunks.length} chunks from one paragraph. Amber-highlighted text is the overlap carried over from the previous chunk. Drag overlap to 0 and watch context vanish at every boundary.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function ChunkingPlayground(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <ChunkingPlaygroundInner {...props} />
+    </LazyMount>
   );
 }

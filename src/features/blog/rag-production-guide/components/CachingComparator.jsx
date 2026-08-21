@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Zap } from "lucide-react";
 
 /* Chapter 64's interactive: a live cost/latency estimator with a caching toggle and a
@@ -8,7 +9,7 @@ const PER_QUERY_COST = 0.014;
 const CACHE_HIT_MS = 15;
 const CACHE_HIT_COST = 0.0002;
 
-export function CachingComparator() {
+function CachingComparatorInner() {
   const [queriesPerDay, setQueriesPerDay] = useState(50000);
   const [hitRate, setHitRate] = useState(35);
 
@@ -54,5 +55,17 @@ export function CachingComparator() {
       </div>
       <p className="text-xs text-slate-500 mt-4">Drag the hit rate to 0% — the two columns converge exactly, because a cache that never hits saves nothing. This is a real blended calculation, not a fixed multiplier.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function CachingComparator(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <CachingComparatorInner {...props} />
+    </LazyMount>
   );
 }

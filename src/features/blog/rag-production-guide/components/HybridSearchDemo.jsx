@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { LazyMount } from "./LazyMount";
 
 /* Chapter 37's interactive: real reciprocal rank fusion computed client-side over three preset
    queries, chosen specifically so keyword-only, vector-only, and hybrid results visibly
@@ -28,7 +29,7 @@ function rrf(keyword, vector, k = 60) {
   return [...scores.entries()].sort((a, b) => b[1] - a[1]).map(([doc]) => doc);
 }
 
-export function HybridSearchDemo() {
+function HybridSearchDemoInner() {
   const [ci, setCi] = useState(0);
   const c = CASES[ci];
   const hybrid = useMemo(() => rrf(c.keyword, c.vector), [c]);
@@ -61,5 +62,17 @@ export function HybridSearchDemo() {
       </div>
       <p className="text-xs text-slate-500 mt-3">The hybrid column is real reciprocal rank fusion computed from the two lists on the left, not a canned answer — swap queries and watch which method finds the right document first.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function HybridSearchDemo(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <HybridSearchDemoInner {...props} />
+    </LazyMount>
   );
 }

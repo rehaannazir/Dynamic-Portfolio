@@ -1,5 +1,6 @@
 import { memo, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { LazyMount } from "./LazyMount";
 
 /* Same VS-Code-dark shell and hand-rolled Python tokenizer as the Python-automation article's
    CodeBlock, plus the Code Presentation System additions from the approved design system:
@@ -122,26 +123,33 @@ export const CodeBlock = memo(function CodeBlock({ code, filename, note, lang = 
           color: "#94a3b8", borderBottom: "1px solid rgba(255,255,255,0.03)",
         }}>// {note}</div>
       )}
-      <div className="overflow-x-auto">
-        <table style={{ borderCollapse: "collapse", width: "100%", tableLayout: "fixed" }}>
-          <colgroup><col style={{ width: "3rem" }} /><col /></colgroup>
-          <tbody>
-            {lines.map((line, idx) => (
-              <tr key={idx} style={{ transition: "background 0.12s" }}
-                onMouseEnter={e => e.currentTarget.style.background = "rgba(255,255,255,0.02)"}
-                onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                <td className="mono text-xs text-right select-none"
-                  style={{ color: "#94a3b8", padding: "1px 14px 1px 16px", verticalAlign: "top", userSelect: "none" }}>
-                  {idx + 1}
-                </td>
-                <td className="mono text-xs pr-8" style={{ padding: "1px 32px 1px 0", lineHeight: "1.75" }}>
-                  {lang === "python" ? <HLLine line={line} /> : <span style={{ color: "#e2e8f0" }}>{line}</span>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {/* The header above (filename/badges/copy) renders instantly — everything expensive is
+          the per-token syntax-highlighted table below, which measured at ~85% of this whole
+          component's DOM node count across the article's 77 code blocks. Deferring just this
+          part until near-viewport keeps every block's identity (and its copy button) visible
+          immediately while cutting the actual heavy markup out of the initial render. */}
+      <LazyMount minHeight={lines.length * 22}>
+        <div className="overflow-x-auto">
+          <table style={{ borderCollapse: "collapse", width: "100%", tableLayout: "fixed" }}>
+            <colgroup><col style={{ width: "3rem" }} /><col /></colgroup>
+            <tbody>
+              {lines.map((line, idx) => (
+                <tr key={idx} style={{ transition: "background 0.12s" }}
+                  onMouseEnter={e => e.currentTarget.style.background = "rgba(255,255,255,0.02)"}
+                  onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
+                  <td className="mono text-xs text-right select-none"
+                    style={{ color: "#94a3b8", padding: "1px 14px 1px 16px", verticalAlign: "top", userSelect: "none" }}>
+                    {idx + 1}
+                  </td>
+                  <td className="mono text-xs pr-8" style={{ padding: "1px 32px 1px 0", lineHeight: "1.75" }}>
+                    {lang === "python" ? <HLLine line={line} /> : <span style={{ color: "#e2e8f0" }}>{line}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </LazyMount>
     </div>
   );
 });

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Gauge, RotateCcw } from "lucide-react";
 
 /* Chapter 6's interactive component (minimal version here; revisited in Chapter 8 alongside the
@@ -33,7 +34,7 @@ const PRESETS = [
   { a: "cancellation policy", b: "how do I cancel my plan" },
 ];
 
-export function EmbeddingPlayground() {
+function EmbeddingPlaygroundInner() {
   const [textA, setTextA] = useState(PRESETS[0].a);
   const [textB, setTextB] = useState(PRESETS[0].b);
   const score = useMemo(() => cosineSim(trigramVector(textA), trigramVector(textB)), [textA, textB]);
@@ -85,5 +86,17 @@ export function EmbeddingPlayground() {
         Honest disclosure: these aren't real semantic embeddings — they're built from overlapping 3-letter chunks of whatever you type, entirely in your browser. A real embedding model (Chapter 15, later in this book) would correctly score "cancellation policy" and "how do I cancel my plan" as close even though they share almost no substrings — this toy version can't do that. What <em>is</em> real: the cosine similarity formula being applied is exactly the one Chapter 8 derives, run on live data instead of a static example.
       </p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function EmbeddingPlayground(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <EmbeddingPlaygroundInner {...props} />
+    </LazyMount>
   );
 }

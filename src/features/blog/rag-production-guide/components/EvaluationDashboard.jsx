@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Gauge, RotateCcw } from "lucide-react";
 
 /* Chapter 76's interactive: toggle a "problem" and watch precision/recall/faithfulness/NDCG
@@ -13,7 +14,7 @@ const PROBLEMS = {
   sparseCorpus: { label: "Sparse corpus (missing docs)", precision: 0.80, recall: 0.41, faithfulness: 0.88, ndcg: 0.63 },
 };
 
-export function EvaluationDashboard() {
+function EvaluationDashboardInner() {
   const [problem, setProblem] = useState("none");
   const current = PROBLEMS[problem];
   const metrics = [
@@ -62,5 +63,17 @@ export function EvaluationDashboard() {
       </div>
       <p className="text-xs text-slate-500 mt-4">Each problem hits a different metric hardest — bad chunking tanks faithfulness, skipping reranking tanks precision, a sparse corpus tanks recall. No single number would have told you which.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function EvaluationDashboard(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <EvaluationDashboardInner {...props} />
+    </LazyMount>
   );
 }

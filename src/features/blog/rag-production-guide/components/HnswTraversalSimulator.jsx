@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Play, RotateCcw } from "lucide-react";
 
 /* Chapter 26's flagship interactive — the required animation, diagram, and "full depth" ANN
@@ -19,7 +20,7 @@ const TOTAL_NODES = LAYERS.reduce((n, l) => n + l.nodes.length, 0);
 const PATH = ["L2-b", "L2-a", "L1-b", "L1-c", "L0-e", "L0-f"];
 const QUERY = { x: 215, y: 165 };
 
-export function HnswTraversalSimulator() {
+function HnswTraversalSimulatorInner() {
   const [step, setStep] = useState(0); // 0 = not run, 1..PATH.length = revealed so far
 
   const visited = new Set(PATH.slice(0, step));
@@ -77,5 +78,17 @@ export function HnswTraversalSimulator() {
       </p>
       <p className="text-xs text-slate-500 mt-2">Enter at the top layer's sparse entry point, greedily hop toward whichever neighbor is closer to the query, drop a layer when nothing closer is found — repeat until layer 0 (which holds every point) confirms the answer.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function HnswTraversalSimulator(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <HnswTraversalSimulatorInner {...props} />
+    </LazyMount>
   );
 }

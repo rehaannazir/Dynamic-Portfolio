@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { Search, RotateCcw } from "lucide-react";
 
 /* Chapter 12's interactive (and animation, and diagram — combined, per the pattern already
@@ -25,7 +26,7 @@ const NEAREST_IDS = new Set(RANKED.slice(0, 6).map((r) => r.i));
 // ANN "checks" only a small candidate region near the query, not the whole cloud
 const ANN_CHECKED_IDS = new Set(RANKED.slice(0, 14).map((r) => r.i));
 
-export function AnnSearchSimulator() {
+function AnnSearchSimulatorInner() {
   const [mode, setMode] = useState(null); // null | "ann" | "flat"
 
   const checked = mode === "ann" ? ANN_CHECKED_IDS : mode === "flat" ? new Set(POINTS.map((_, i) => i)) : new Set();
@@ -79,5 +80,17 @@ export function AnnSearchSimulator() {
       </div>
       <p className="text-xs text-slate-500 mt-3">Green points are the true 6 nearest neighbors either way — ANN finds them by checking a small candidate region (indigo) instead of every point (only visible under flat search).</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function AnnSearchSimulator(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <AnnSearchSimulatorInner {...props} />
+    </LazyMount>
   );
 }

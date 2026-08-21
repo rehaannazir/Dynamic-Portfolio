@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { ArrowUpDown } from "lucide-react";
 
 /* Chapter 44's interactive: toggle a reranker on/off over a fixed candidate set and watch the
@@ -12,7 +13,7 @@ const CANDIDATES = [
   { text: "Cancelling any subscription requires visiting Account Settings first", firstPass: 0.55, rerank: 0.77 },
 ];
 
-export function RerankingSandbox() {
+function RerankingSandboxInner() {
   const [reranked, setReranked] = useState(false);
   const sorted = [...CANDIDATES].sort((a, b) => reranked ? b.rerank - a.rerank : b.firstPass - a.firstPass);
 
@@ -48,5 +49,17 @@ export function RerankingSandbox() {
           : "First-pass embedding similarity alone: a generic FAQ and the Terms of Service outrank the actual cancellation policy, purely on surface word overlap with \"subscription.\""}
       </p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function RerankingSandbox(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <RerankingSandboxInner {...props} />
+    </LazyMount>
   );
 }

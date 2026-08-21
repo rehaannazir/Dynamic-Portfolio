@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyMount } from "./LazyMount";
 import { FileCheck, TriangleAlert } from "lucide-react";
 
 /* Chapter 20's interactive — first appearance of the RAG Pipeline Simulator. Minimal version:
@@ -19,7 +20,7 @@ const QUERIES = [
   },
 ];
 
-export function RagPipelineSimulator() {
+function RagPipelineSimulatorInner() {
   const [retrieval, setRetrieval] = useState(true);
   const [qi, setQi] = useState(0);
   const current = QUERIES[qi];
@@ -64,5 +65,17 @@ export function RagPipelineSimulator() {
       </div>
       <p className="text-xs text-slate-500 mt-3">Canned answers, not a live model call — the point is the contrast, which every earlier chapter in this Part built one stage of.</p>
     </div>
+  );
+}
+
+/* Deferred until near-viewport — see LazyMount.jsx. This widget's mount cost (hooks, event
+   handlers, its own rendered DOM) doesn't need to be paid until a reader actually scrolls
+   near it; on an 87-chapter page with ~15 of these, mounting them all eagerly measurably
+   added to the page's initial DOM size and main-thread work. */
+export function RagPipelineSimulator(props) {
+  return (
+    <LazyMount minHeight={380}>
+      <RagPipelineSimulatorInner {...props} />
+    </LazyMount>
   );
 }
